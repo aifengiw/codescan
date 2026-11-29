@@ -19,6 +19,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fail-on", choices=["info", "warning", "error"], default="error")
     args = parser.parse_args(argv)
 
+    if args.max_line_length < 1:
+        print("--max-line-length должен быть больше 0", file=sys.stderr)
+        return 2
+
     if not args.path.exists():
         print(f"Путь не найден: {args.path}", file=sys.stderr)
         return 2

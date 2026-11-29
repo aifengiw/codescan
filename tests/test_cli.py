@@ -13,3 +13,7 @@ def test_exit_code_0_on_clean(tmp_path):
 
 def test_exit_code_2_on_missing_path():
     assert main(["/no/such/path"]) == 2
+
+
+def test_exit_code_2_on_invalid_line_length(tmp_path):
+    assert main([str(tmp_path), "--max-line-length", "0"]) == 2

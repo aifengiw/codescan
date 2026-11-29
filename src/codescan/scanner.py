@@ -1,5 +1,6 @@
 """Обход файлов и применение правил."""
 
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -34,9 +35,13 @@ def scan_text(text: str, path: str, rules: list[Rule]) -> list[Finding]:
 
 
 def scan_path(root: Path, rules: list[Rule]) -> list[Finding]:
-    """Проверить файл или каталог."""
+    """Проверить файл или каталог. Нечитаемые файлы пропускаются."""
     findings = []
     for file_path in iter_source_files(root):
-        text = file_path.read_text(encoding="utf-8", errors="replace")
+        try:
+            text = file_path.read_text(encoding="utf-8", errors="replace")
+        except OSError as error:
+            print(f"Не удалось прочитать {file_path}: {error}", file=sys.stderr)
+            continue
         findings.extend(scan_text(text, str(file_path), rules))
     return findings
